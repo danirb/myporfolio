@@ -9,6 +9,7 @@ import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 import rehypeMermaid from 'rehype-mermaid';
 
 import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
 // Use different strategies based on environment
 const isProduction = process.env.NODE_ENV === 'production';
@@ -24,6 +25,9 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://danielredondoblanco.vercel.app',
   integrations: [
     react(),
+    sitemap({
+      i18n: { defaultLocale: 'es', locales: { es: 'es-ES', en: 'en-US' } },
+    }),
     mdx({
       remarkPlugins: [remarkReadingTime],
       rehypePlugins: [

@@ -1,0 +1,32 @@
+---
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { MessageSquare, Phone } from 'lucide-react';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = '¿Hablamos de tu caso?',
+  text = 'Cuéntame qué necesitas y en 24-48 h te respondo con una propuesta o con lo que haría en tu lugar. La primera llamada es gratis.',
+} = Astro.props;
+---
+
+<section class="mt-16 rounded-lg border bg-card p-6 md:p-10 text-center">
+  <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
+  <p class="mt-3 max-w-2xl mx-auto text-muted-foreground">{text}</p>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <a href="/contact" class={cn(buttonVariants({ size: 'lg' }))}>
+      <MessageSquare class="size-4" /> Pedir presupuesto
+    </a>
+    <a
+      href="https://wa.me/34644359089"
+      target="_blank"
+      rel="noopener noreferrer"
+      class={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
+    >
+      <Phone class="size-4" /> WhatsApp 644 359 089
+    </a>
+  </div>
+</section>

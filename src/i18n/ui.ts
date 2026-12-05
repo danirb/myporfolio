@@ -344,6 +344,7 @@ export const ui = {
       home: 'Inicio',
       blog: 'Blog',
       contact: 'Contacto',
+      services: 'Servicios',
       projects: 'Proyectos',
       tips: 'Consejos',
     },
@@ -836,6 +837,7 @@ export const ui = {
       home: 'Home',
       blog: 'Blog',
       contact: 'Contact',
+      services: 'Services',
       projects: 'Projects',
     },
     footer: {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielredondoblanco.vercel.app/sitemap-index.xml

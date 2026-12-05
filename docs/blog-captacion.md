@@ -1,0 +1,46 @@
+# Plan de contenidos de captación (blog)
+
+Este archivo lo usa la tarea programada que escribe artículos para el blog.
+Cada ejecución lee este archivo, elige un tema del backlog, publica el artículo y lo mueve a "Publicados".
+
+## Objetivo
+
+Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesiten:
+
+- Web nueva o rehacer su web (sobre todo webs del Kit Digital que no funcionan) → `/servicios/diseno-web-pymes-jaen-granada`
+- Sistema de reservas o citas online → `/servicios/sistema-reservas-online`
+- IA aplicada a procesos → `/servicios/inteligencia-artificial-para-empresas`
+- Automatización de tareas repetitivas (n8n) → `/servicios/automatizacion-de-procesos`
+
+## Reglas
+
+- Español, para dueños de negocio sin perfil técnico. Problema real, ejemplo concreto, pasos claros.
+- Una intención de búsqueda por artículo. Antes de escribir, comprobar que no canibaliza a uno ya publicado.
+- Enlazar a la landing de servicio que corresponda (mínimo 1 vez en el cuerpo) y cerrar con una llamada a la acción a `/contact`.
+- Nada de cifras, casos de clientes, testimonios o precios inventados. Si se citan datos (por ejemplo, del Kit Digital), buscarlos y enlazar a la fuente oficial.
+- Rotar los cuatro servicios.
+
+## Backlog
+
+- [web] Mi web del Kit Digital no sale en Google: qué hacer cuando termina el compromiso
+- [web] Cuánto cuesta una web para una pyme en 2027 y qué debería incluir
+- [web] SEO local en Jaén: cómo aparecer cuando buscan tu negocio en tu ciudad
+- [web] Google Business Profile para negocios de Granada: guía paso a paso
+- [web] WordPress, Wix o web a medida: qué le conviene a un pequeño negocio
+- [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
+- [reservas] Cómo dejar de perder reservas por no coger el teléfono
+- [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
+- [reservas] Sistema de citas online para clínicas y centros de fisioterapia
+- [reservas] Recordatorios por WhatsApp para reducir ausencias en citas
+- [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
+- [ia] Chatbot para la web de tu negocio: cuándo merece la pena
+- [ia] Leer facturas y albaranes con IA para no teclear datos
+- [ia] IA y RGPD: qué datos de clientes puedes meter en ChatGPT y cuáles no
+- [auto] Automatizar facturas y cobros pendientes en una pyme
+- [auto] n8n vs Zapier vs Make para una pyme: comparativa y costes
+- [auto] Cómo conectar el formulario de tu web con Google Sheets y WhatsApp
+- [auto] Automatizaciones para academias: matrículas, recibos y avisos a familias
+
+## Publicados
+
+<!-- formato: - AAAA-MM-DD | slug | servicio | keyword principal -->
