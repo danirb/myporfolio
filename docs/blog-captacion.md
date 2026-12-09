@@ -22,12 +22,13 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 
 ## Backlog
 
-- [web] Mi web del Kit Digital no sale en Google: qué hacer cuando termina el compromiso
 - [web] Cuánto cuesta una web para una pyme en 2027 y qué debería incluir
 - [web] SEO local en Jaén: cómo aparecer cuando buscan tu negocio en tu ciudad
 - [web] Google Business Profile para negocios de Granada: guía paso a paso
 - [web] WordPress, Wix o web a medida: qué le conviene a un pequeño negocio
 - [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
+- [web] Cómo recuperar el dominio y los accesos de tu web si la agencia no responde
+- [web] Migrar una web sin perder posiciones en Google: guía para dueños de negocio
 - [reservas] Cómo dejar de perder reservas por no coger el teléfono
 - [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
@@ -44,3 +45,4 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 ## Publicados
 
 <!-- formato: - AAAA-MM-DD | slug | servicio | keyword principal -->
+- 2026-12-09 | web-kit-digital-no-sale-en-google | diseno-web-pymes-jaen-granada | web kit digital no sale en google
