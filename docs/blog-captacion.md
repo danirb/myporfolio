@@ -29,10 +29,11 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 - [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
 - [web] Cómo recuperar el dominio y los accesos de tu web si la agencia no responde
 - [web] Migrar una web sin perder posiciones en Google: guía para dueños de negocio
-- [reservas] Cómo dejar de perder reservas por no coger el teléfono
 - [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
 - [reservas] Recordatorios por WhatsApp para reducir ausencias en citas
+- [reservas] Cobrar señal al reservar: cuándo compensa y cómo hacerlo sin perder clientes
+- [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
 - [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
 - [ia] Chatbot para la web de tu negocio: cuándo merece la pena
 - [ia] Leer facturas y albaranes con IA para no teclear datos
@@ -46,3 +47,4 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 
 <!-- formato: - AAAA-MM-DD | slug | servicio | keyword principal -->
 - 2026-12-09 | web-kit-digital-no-sale-en-google | diseno-web-pymes-jaen-granada | web kit digital no sale en google
+- 2026-12-11 | perder-reservas-por-no-coger-el-telefono | sistema-reservas-online | perder reservas por no coger el teléfono
