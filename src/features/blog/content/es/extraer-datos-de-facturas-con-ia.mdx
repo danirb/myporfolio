@@ -1,0 +1,151 @@
+---
+lang: 'es'
+title: 'Extraer datos de facturas con IA: guía para pymes'
+description: 'Cómo dejar de teclear facturas y albaranes a mano usando IA: qué puede leer, dónde falla, cómo hacer una prueba en una tarde y qué revisar antes de implantarlo.'
+pubDate: 2026-12-14
+heroImage:
+  url: '../../../../assets/placeholder.webp'
+  alt: 'Montón de facturas y albaranes en papel junto a un portátil con una hoja de cálculo rellenada automáticamente'
+tags: ['inteligencia artificial', 'facturas', 'pymes', 'automatización', 'productividad']
+isDraft: false
+relatedPosts: ['es/n8n-en-vps', 'es/perder-reservas-por-no-coger-el-telefono']
+---
+
+import InfoAlert from '@/features/blog/components/InfoAlert.astro';
+
+Llega el final de mes y alguien de tu negocio (muchas veces tú) se sienta con una pila de facturas de proveedores y albaranes para pasarlos a una hoja de cálculo o al programa de contabilidad. Fecha, proveedor, NIF, base imponible, IVA, total. Factura a factura. Y cuando por fin cuadra todo, aparece una que se quedó en el correo o en la guantera de la furgoneta.
+
+Es trabajo que no aporta nada: solo copia datos de un papel a una pantalla. Y es justo el tipo de tarea en la que la inteligencia artificial ya funciona bien en una pyme, sin proyectos enormes ni software caro.
+
+En este artículo te explico qué puede hacer hoy la IA con tus facturas, dónde se equivoca, cómo probarlo tú mismo en una tarde y cuándo merece la pena montarlo en serio.
+
+## Qué significa "leer facturas con IA"
+
+Durante años la única opción fue el OCR clásico: un programa que convierte la imagen en texto, pero no entiende qué es cada cosa. Funcionaba si todas tus facturas tenían el mismo formato. Con veinte proveedores distintos, cada uno con su plantilla, había que configurar reglas para cada uno y se rompían en cuanto alguien cambiaba el diseño.
+
+Los modelos de IA actuales hacen algo distinto: **entienden el documento**. Les das una factura en PDF o una foto hecha con el móvil y les pides que te devuelvan unos campos concretos. Saben que "Base imp." y "Subtotal sin IVA" son lo mismo, que el NIF del proveedor no es el tuyo y que la fecha de vencimiento no es la fecha de emisión. Da igual que la factura sea de tu distribuidor de bebidas o del fontanero.
+
+El resultado es una fila de datos lista para tu hoja de cálculo o tu programa:
+
+| Fecha | Proveedor | NIF | Base | IVA | Total | Nº factura |
+| --- | --- | --- | --- | --- | --- | --- |
+| 03/12/2026 | Distribuciones Ejemplo S.L. | B00000000 | 412,30 | 86,58 | 498,88 | F-2026-1187 |
+
+(Los datos de la tabla son inventados, solo para que veas el formato.)
+
+## Qué documentos puede leer bien y cuáles no
+
+**Funciona bien con:**
+
+- Facturas en PDF generadas por un programa (las que te llegan por email). Es el caso más fácil.
+- Fotos de facturas en papel hechas con el móvil, si están enfocadas y se ve el documento entero.
+- Albaranes y tickets con estructura clara: líneas de producto, cantidades, precios.
+- Documentos en varios idiomas, útil si compras a proveedores de fuera.
+
+**Le cuesta más con:**
+
+- Albaranes escritos a mano, sobre todo si la letra es mala o hay tachones.
+- Fotos movidas, con sombras o con el documento doblado.
+- Facturas con muchas líneas de detalle en varias páginas, si necesitas todas las líneas y no solo los totales.
+- Documentos donde los datos importantes están en un sello o una anotación a mano ("pagado 12/12").
+
+<InfoAlert title="La IA se equivoca, y hay que contar con ello">
+  Ningún sistema acierta el 100 % de las veces. La diferencia entre un montaje que funciona y uno que da problemas está en cómo se detectan los errores: comprobar que base + IVA = total, avisar cuando falta un campo y dejar que una persona revise los casos dudosos antes de que lleguen a contabilidad.
+</InfoAlert>
+
+## Haz la prueba tú mismo en una tarde
+
+Antes de pagar a nadie, puedes comprobar si esto te sirve con tus propios documentos.
+
+1. **Elige 10 facturas reales y variadas**: de proveedores distintos, en PDF y en foto, alguna "difícil". No elijas las más limpias: queremos ver dónde falla.
+2. **Quita o tapa los datos personales** que no necesites para la prueba si vas a usar un asistente de IA de uso general (más abajo explico por qué).
+3. **Sube una factura y pide los campos exactos.** Por ejemplo: *"Extrae de esta factura: fecha de emisión, nombre del proveedor, NIF del proveedor, número de factura, base imponible, tipo de IVA, cuota de IVA y total. Devuélvelo como una tabla. Si un dato no aparece, escribe 'no encontrado'; no lo deduzcas."*
+4. **Compara con la factura original**, campo por campo. Apunta cuántos datos ha sacado bien y cuáles ha fallado.
+5. **Repite con las otras nueve.**
+
+Con eso tendrás una idea bastante real de lo que puede hacer la IA con tu tipo de documentos. Si acierta casi todo, el problema ya no es la tecnología: es montarlo para que funcione solo, sin que tengas que subir facturas una a una a un chat.
+
+## De la prueba al día a día: cómo se monta de verdad
+
+Subir facturas a un chat sirve para probar, pero no ahorra tiempo de verdad. Lo que quita el trabajo es que el proceso ocurra solo. Un montaje típico para una pyme tiene cuatro piezas:
+
+### 1. Un sitio donde caen las facturas
+
+Una dirección de correo solo para facturas (por ejemplo, facturas@tunegocio.es) a la que los proveedores envían sus PDF, y una carpeta en Google Drive o similar donde subes las fotos de los albaranes en papel desde el móvil.
+
+### 2. La lectura con IA
+
+Cada vez que llega un documento nuevo, se envía a un modelo de IA que extrae los campos que tú has definido. Siempre los mismos, con el mismo formato.
+
+### 3. Las comprobaciones
+
+Aquí está la parte que separa un juguete de una herramienta fiable:
+
+- ¿Base imponible + IVA = total? Si no cuadra, se marca para revisar.
+- ¿El NIF tiene formato válido?
+- ¿Ya existe una factura con ese número y ese proveedor? Así evitas duplicados cuando el proveedor te la manda dos veces.
+- ¿Falta algún campo obligatorio?
+
+### 4. El destino
+
+Los datos van a donde ya trabajas: una hoja de Google Sheets o Excel, tu programa de facturación si permite importar, o un archivo que le pasas a tu gestoría cada mes. Las facturas dudosas quedan en una lista aparte para que una persona las mire.
+
+Para unir estas piezas suelo usar [n8n](https://n8n.io), una herramienta de automatización que conecta el correo, la IA y la hoja de cálculo sin depender de servicios caros por ejecución. Si te interesa la parte técnica, tengo una guía sobre [cómo montar n8n en un servidor propio](/blog/es/n8n-en-vps). Si lo que buscas es que alguien te lo deje funcionando, eso entra en mi servicio de [automatización de procesos](/servicios/automatizacion-de-procesos).
+
+## Privacidad: qué hay que mirar antes de subir facturas a una IA
+
+Las facturas de empresas suelen tener datos de empresas, pero las de autónomos llevan nombre y apellidos, NIF y dirección de una persona física. Eso son datos personales, y el RGPD se aplica.
+
+Cuando un proveedor externo (por ejemplo, el de la IA) trata datos personales por encargo tuyo, la norma lo considera **encargado del tratamiento** y exige que haya un contrato o acuerdo con unas garantías mínimas, según el [artículo 28 del Reglamento General de Protección de Datos](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679).
+
+En la práctica, esto significa:
+
+- **No uses la versión gratuita y personal de un chat de IA para procesar facturas reales en el día a día.** Para la prueba de diez facturas con datos tapados vale; para el proceso diario, no.
+- **Usa servicios de IA en versión empresa o API** cuyo proveedor ofrezca un acuerdo de tratamiento de datos y no use tus documentos para entrenar sus modelos. Compruébalo en sus condiciones, no lo des por hecho.
+- **Envía solo lo necesario.** Si no necesitas la dirección del proveedor, no la guardes.
+- **Decide dónde se quedan los archivos** y cuánto tiempo, y que tu gestoría sepa cómo llegan los datos.
+
+No soy abogado y esto no sustituye a un asesoramiento legal, pero son las preguntas que me hago siempre antes de montar algo así para un cliente.
+
+## Cuándo merece la pena (y cuándo no)
+
+**Merece la pena si:**
+
+- Recibes facturas o albaranes de muchos proveedores distintos cada mes.
+- Alguien de tu equipo dedica horas fijas cada semana o cada mes a teclearlos.
+- Los errores al copiar te dan problemas: pagos duplicados, descuadres con la gestoría, facturas que se pierden.
+- Quieres tener tus gastos al día en una hoja sin esperar al cierre del trimestre.
+
+**Probablemente no compensa si:**
+
+- Recibes pocas facturas al mes. Teclearlas te lleva menos tiempo que montar cualquier sistema.
+- Tu programa de contabilidad o tu gestoría ya ofrece una función para subir facturas y leerlas. En ese caso, prueba primero esa: puede que ya lo estés pagando.
+- Casi todos tus albaranes son a mano y con mala letra. Antes de la IA, quizá toque pedir a tus proveedores que te los envíen en PDF.
+
+## Preguntas frecuentes
+
+### ¿Necesito cambiar mi programa de contabilidad?
+
+No. Los datos pueden ir a una hoja de cálculo o a un archivo que tu programa importe. Y empieza con un piloto sobre un solo tipo de documento (por ejemplo, las facturas que llegan por email) antes de ampliar.
+
+### ¿Puedo usar ChatGPT para esto?
+
+Para probar si la IA entiende tus facturas, sí, tapando los datos personales. Para el día a día, lo recomendable es usar la versión de empresa o la API de un proveedor con acuerdo de tratamiento de datos, y que el proceso funcione solo en vez de subir facturas a mano a un chat.
+
+### ¿Sirve para albaranes en papel?
+
+Sí, si haces una foto clara del documento completo. Con albaranes escritos a mano los resultados son más irregulares, así que conviene hacer la prueba con los tuyos antes de decidir.
+
+### ¿Qué pasa si la IA se equivoca en un importe?
+
+Por eso existen las comprobaciones: si la base más el IVA no da el total, o falta un dato, la factura se queda marcada para que una persona la revise. Lo que buscas no es que una persona no mire nunca nada, sino que solo mire lo que de verdad necesita atención.
+
+### ¿Se puede hacer lo mismo con otros documentos?
+
+Sí. El mismo sistema sirve para pedidos, presupuestos de proveedores, partes de trabajo o formularios. En plataformas como [Aprendesk](/projects/aprendesk), mi SaaS para academias, la idea es la misma: que los datos se introduzcan una sola vez y no se copien a mano de un sitio a otro.
+
+## Siguiente paso
+
+Si en tu negocio alguien pasa horas pasando facturas y albaranes a mano, empieza por la prueba de las diez facturas. Si quieres ir más allá, en mi página de [inteligencia artificial para empresas](/servicios/inteligencia-artificial-para-empresas) explico cómo trabajo: primero miro dónde se te va el tiempo, después montamos un piloto pequeño sobre una sola tarea y solo seguimos si el ahorro es real.
+
+Trabajo con pymes y autónomos de Jaén y Granada y, en remoto, con el resto de España. Cuéntame tu caso en el [formulario de contacto](/contact) o escríbeme por WhatsApp al **644 359 089** y te digo si en tu caso compensa, sin compromiso.

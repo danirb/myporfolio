@@ -36,15 +36,17 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 - [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
 - [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
 - [ia] Chatbot para la web de tu negocio: cuándo merece la pena
-- [ia] Leer facturas y albaranes con IA para no teclear datos
 - [ia] IA y RGPD: qué datos de clientes puedes meter en ChatGPT y cuáles no
 - [auto] Automatizar facturas y cobros pendientes en una pyme
 - [auto] n8n vs Zapier vs Make para una pyme: comparativa y costes
 - [auto] Cómo conectar el formulario de tu web con Google Sheets y WhatsApp
 - [auto] Automatizaciones para academias: matrículas, recibos y avisos a familias
+- [auto] Correo de facturas automático: cómo organizar las facturas de proveedores que llegan por email
+- [ia] Clasificar correos de clientes con IA para que no se pierda ninguna petición
 
 ## Publicados
 
 <!-- formato: - AAAA-MM-DD | slug | servicio | keyword principal -->
 - 2026-12-09 | web-kit-digital-no-sale-en-google | diseno-web-pymes-jaen-granada | web kit digital no sale en google
 - 2026-12-11 | perder-reservas-por-no-coger-el-telefono | sistema-reservas-online | perder reservas por no coger el teléfono
+- 2026-12-14 | extraer-datos-de-facturas-con-ia | inteligencia-artificial-para-empresas | extraer datos de facturas con ia
