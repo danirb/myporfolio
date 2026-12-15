@@ -1,6 +1,6 @@
 {
-  "name": "Astro Theme Starter",
-  "short_name": "AstroTheme",
+  "name": "Daniel Redondo · Desarrollo web e IA",
+  "short_name": "Daniel Redondo",
   "icons": [
     {
       "src": "/favicons/light-mode/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#26547C",
+  "background_color": "#26547C",
   "display": "standalone"
 }

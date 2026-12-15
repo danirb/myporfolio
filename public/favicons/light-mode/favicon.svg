@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#26547C"/>
-  <text x="32" y="44" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FCFCFC" text-anchor="middle" letter-spacing="-0.5">DRB</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#26547C"/><path d="M13 12h17a20 20 0 0 1 0 40H13z" fill="#FCFCFC"/><path d="M22 23l10 9-10 9" fill="none" stroke="#5FD6B5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
