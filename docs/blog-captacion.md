@@ -20,6 +20,17 @@ Captar pymes y autónomos de Jaén y Granada (y de España en remoto) que necesi
 - Nada de cifras, casos de clientes, testimonios o precios inventados. Si se citan datos (por ejemplo, del Kit Digital), buscarlos y enlazar a la fuente oficial.
 - Rotar los cuatro servicios.
 
+## Portadas
+
+Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
+
+1. Con el `.mdx` ya escrito (el script lee el `title` del frontmatter), ejecutar:
+   `node scripts/blog-cover.mjs <slug> <servicio> [lang]`
+   - servicio: `web` | `reservas` | `ia` | `auto` | `tech` (guías técnicas). `lang` por defecto `es`.
+   - Crea `src/assets/blog/<slug>.webp` (1500x1000) con el título, la etiqueta y el color del servicio.
+2. En el frontmatter: `heroImage.url: '../../../../assets/blog/<slug>.webp'` y un `alt` que describa la portada (p. ej. "Portada del artículo: <título>").
+3. Revisar la imagen generada (que el título no se corte) antes de hacer commit, e incluirla en el commit.
+
 ## Backlog
 
 - [web] Cuánto cuesta una web para una pyme en 2027 y qué debería incluir
