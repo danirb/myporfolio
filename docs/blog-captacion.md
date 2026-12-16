@@ -50,10 +50,11 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [ia] IA y RGPD: qué datos de clientes puedes meter en ChatGPT y cuáles no
 - [auto] Automatizar facturas y cobros pendientes en una pyme
 - [auto] n8n vs Zapier vs Make para una pyme: comparativa y costes
-- [auto] Cómo conectar el formulario de tu web con Google Sheets y WhatsApp
 - [auto] Automatizaciones para academias: matrículas, recibos y avisos a familias
 - [auto] Correo de facturas automático: cómo organizar las facturas de proveedores que llegan por email
 - [ia] Clasificar correos de clientes con IA para que no se pierda ninguna petición
+- [auto] Mini CRM en Google Sheets para una pyme: seguimiento de presupuestos y recordatorios automáticos
+- [web] Formulario de contacto que convierte: qué campos pedir y cómo evitar el spam
 
 ## Publicados
 
@@ -61,3 +62,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-09 | web-kit-digital-no-sale-en-google | diseno-web-pymes-jaen-granada | web kit digital no sale en google
 - 2026-12-11 | perder-reservas-por-no-coger-el-telefono | sistema-reservas-online | perder reservas por no coger el teléfono
 - 2026-12-14 | extraer-datos-de-facturas-con-ia | inteligencia-artificial-para-empresas | extraer datos de facturas con ia
+- 2026-12-16 | conectar-formulario-web-google-sheets-whatsapp | automatizacion-de-procesos | conectar formulario web con google sheets

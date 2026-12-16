@@ -1,0 +1,146 @@
+---
+lang: 'es'
+title: 'Conectar tu formulario web con Google Sheets y WhatsApp'
+description: 'Cómo hacer que cada contacto de tu web llegue solo a una hoja de Google Sheets y te avise por WhatsApp, sin copiar emails a mano ni perder peticiones de clientes.'
+pubDate: 2026-12-16
+heroImage:
+  url: '../../../../assets/blog/conectar-formulario-web-google-sheets-whatsapp.webp'
+  alt: 'Portada del artículo: Conectar tu formulario web con Google Sheets y WhatsApp'
+tags: ['automatización', 'n8n', 'google sheets', 'whatsapp business', 'formularios', 'pymes']
+isDraft: false
+relatedPosts: ['es/extraer-datos-de-facturas-con-ia', 'es/n8n-en-vps', 'es/perder-reservas-por-no-coger-el-telefono']
+---
+
+import InfoAlert from '@/features/blog/components/InfoAlert.astro';
+
+Alguien entra en tu web, rellena el formulario de contacto y pide presupuesto. Ese mensaje acaba en un correo que nadie revisa hasta la noche, o en una bandeja compartida donde se mezcla con publicidad y avisos del banco. Cuando por fin contestas, el cliente ya ha llamado a otro.
+
+El problema no es el formulario: es lo que pasa después. Si cada petición depende de que alguien abra el correo, la copie a una libreta o a un Excel y se acuerde de llamar, se pierden contactos. No por falta de ganas, sino porque el proceso depende de la memoria de una persona ocupada.
+
+En este artículo te explico cómo conectar el formulario de tu web con una hoja de Google Sheets y con un aviso en el móvil, qué opciones tienes según tu web y qué detalles conviene cuidar para que funcione de verdad.
+
+## Qué conseguimos con esta automatización
+
+La idea es sencilla. Cada vez que alguien envía el formulario:
+
+1. **Se guarda una fila nueva en Google Sheets** con la fecha, el nombre, el teléfono, el email, el servicio que le interesa y el mensaje.
+2. **Te llega un aviso al móvil** (por WhatsApp, Telegram o correo) con lo esencial: quién es, qué quiere y un enlace para responder.
+3. **El cliente recibe una confirmación** de que su mensaje ha llegado y de cuándo le vas a contestar.
+
+A partir de ahí, la hoja se convierte en tu lista de contactos pendientes: añades una columna "Estado" (nuevo, contactado, presupuesto enviado, cerrado) y ya tienes un seguimiento básico sin pagar un CRM.
+
+## Antes de empezar: mira qué formulario tienes
+
+La forma de conectarlo depende de cómo esté hecha tu web. Antes de nada, averigua cuál es tu caso:
+
+- **WordPress con un plugin de formularios** (Contact Form 7, WPForms, Gravity Forms, Elementor Forms…). La mayoría pueden enviar los datos a otro servicio mediante un *webhook*, a veces con un complemento.
+- **Constructores tipo Wix o Squarespace.** Tienen sus propias integraciones; algunas conectan con Google Sheets y otras solo guardan los mensajes en su panel.
+- **Google Forms incrustado en la web.** Es el caso más fácil: ya guarda las respuestas en una hoja de cálculo por sí mismo.
+- **Web a medida** (como las que hago yo). El formulario puede enviar los datos directamente a donde quieras.
+- **Web del Kit Digital con plantilla cerrada.** A veces no tienes acceso al panel, o el formulario solo manda un email. Si estás en esa situación, te interesa leer también [qué hacer si tu web del Kit Digital no sale en Google](/blog/es/web-kit-digital-no-sale-en-google), porque suele venir acompañado de otros problemas.
+
+<InfoAlert title="Si tu formulario solo envía un email, también tiene arreglo">
+  Aunque el formulario no permita integraciones, el correo que envía siempre tiene el mismo formato. Una automatización puede leer esos correos de una dirección concreta, sacar los campos y meterlos en la hoja. Es menos elegante que un webhook, pero funciona.
+</InfoAlert>
+
+## Las tres piezas del montaje
+
+### 1. El disparador: el formulario envía los datos
+
+Lo ideal es que el formulario mande los datos a una herramienta de automatización en el momento en que alguien pulsa "Enviar". Técnicamente se llama *webhook*: una dirección web que recibe los datos del formulario y pone en marcha el proceso.
+
+Si el formulario no admite webhooks, el disparador es el correo: la automatización revisa cada pocos minutos un buzón y procesa los mensajes nuevos que vengan del formulario.
+
+### 2. La hoja de Google Sheets
+
+Crea una hoja con una columna por campo y no la cambies a la ligera, porque la automatización escribe en esas columnas. Un ejemplo de cabecera:
+
+| Fecha | Nombre | Teléfono | Email | Servicio | Mensaje | Origen | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+La columna "Origen" es útil si tienes varios formularios (contacto, presupuesto, reservas) o varias landings: así sabes de dónde vienen tus clientes. La columna "Estado" la rellenas tú.
+
+### 3. El aviso al móvil
+
+Aquí es donde hay más opciones, y conviene elegir bien:
+
+- **Correo con asunto claro.** Gratis y sencillo, pero vuelve a depender de que mires el email.
+- **Telegram.** Crear un bot que te mande mensajes a ti o a un grupo es gratis y rápido de configurar. Si en tu negocio ya usáis Telegram, es la opción más cómoda.
+- **WhatsApp.** Es donde la mayoría de dueños de negocio miran de verdad, pero tiene letra pequeña (la explico abajo).
+
+## WhatsApp: lo que nadie te cuenta antes de montarlo
+
+Para que una automatización envíe mensajes de WhatsApp de forma fiable hay que usar la **API oficial de WhatsApp Business** (WhatsApp Business Platform) de Meta, no la aplicación de WhatsApp Business del móvil. Las "soluciones" que automatizan la app normal simulando que eres tú van contra las condiciones de WhatsApp y pueden acabar con el número bloqueado.
+
+Con la API oficial hay tres cosas que debes saber, según la [documentación de precios de Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/):
+
+- **Se paga por mensaje entregado**, con tarifas distintas según el tipo de mensaje y el país.
+- **Si la otra persona no te ha escrito en las últimas 24 horas, solo puedes enviarle mensajes con plantilla**, es decir, textos aprobados previamente por Meta con huecos para los datos ("Nuevo contacto: [nombre], interesado en [servicio]").
+- **El número que usa la API tiene que estar dado de alta en la plataforma**, y no puede ser a la vez el que usas en tu app del móvil salvo con las opciones específicas que ofrece Meta para ello.
+
+Para avisarte a ti mismo de un contacto nuevo, lo habitual es usar una plantilla de tipo "utilidad". Las tarifas cambian por trimestres, así que consúltalas en la página oficial antes de decidir; para el volumen de contactos de un negocio pequeño, el coste no suele ser lo que decide, pero el trámite de configuración sí.
+
+<InfoAlert title="Mi recomendación práctica">
+  Si recibes pocos contactos al día, empieza con Telegram o con un correo bien filtrado: funciona en una tarde. Pasa a WhatsApp si de verdad es donde trabajas, o si además quieres enviar al cliente una confirmación por WhatsApp. Lo importante es que el aviso llegue a un sitio que mires.
+</InfoAlert>
+
+## Con qué herramienta se conecta todo
+
+Para unir formulario, hoja y aviso hacen falta herramientas de automatización. Las más conocidas son Zapier, Make y n8n. Todas tienen conectores para Google Sheets, Gmail, Telegram y WhatsApp.
+
+Yo suelo montar estas automatizaciones con [n8n](https://n8n.io), por dos motivos: se puede instalar en un servidor propio, de modo que los datos de tus clientes no pasan por más servicios de los necesarios, y no cobra por cada paso que ejecuta cuando lo alojas tú. Si te interesa la parte técnica, tengo una guía sobre [cómo montar n8n en un VPS](/blog/es/n8n-en-vps).
+
+Un flujo típico en n8n tiene cinco nodos:
+
+1. **Webhook**: recibe los datos del formulario.
+2. **Limpieza**: quita espacios, normaliza el teléfono (con prefijo +34) y descarta envíos vacíos o de spam.
+3. **Google Sheets**: añade la fila.
+4. **Aviso**: Telegram, correo o WhatsApp con un resumen.
+5. **Confirmación al cliente**: un correo automático de "hemos recibido tu mensaje".
+
+## Errores habituales (y cómo evitarlos)
+
+- **No filtrar el spam.** Si tu formulario no tiene protección, la hoja se llenará de basura y dejarás de mirar los avisos. Añade un campo oculto anti-bots o un captcha y descarta envíos sin teléfono ni email válidos.
+- **Que la automatización falle en silencio.** Si caduca el acceso a Google o cambias el nombre de una columna, los contactos dejan de llegar y nadie se entera. Configura un aviso de error y, de vez en cuando, envía tú mismo una prueba.
+- **Quedarse solo en la hoja.** La hoja no llama a nadie. Define quién responde y en cuánto tiempo, y usa la columna "Estado" para que no se quede nada sin contestar.
+
+## Protección de datos: lo mínimo que debes cuidar
+
+Un formulario de contacto recoge datos personales: nombre, teléfono, email. Según el [decálogo de la AEPD para adaptar las políticas de privacidad al RGPD](https://www.aepd.es/guias/decalogo-politicas-de-privacidad-adaptacion-rgpd.pdf), hay que informar a la persona, entre otras cosas, de quién es el responsable, para qué se usan los datos y con qué base legal, a quién se comunican y qué derechos tiene. La propia AEPD recomienda dar esa información por capas: un resumen básico junto al formulario y el detalle en la política de privacidad.
+
+En la práctica, al conectar el formulario con otras herramientas:
+
+- **Revisa tu política de privacidad** para que mencione los servicios que tratan los datos (Google, la herramienta de automatización, la de mensajería).
+- **Comparte la hoja solo con quien la necesita** y no la dejes con "cualquiera con el enlace".
+- **No mandes datos que no hacen falta** en el aviso del móvil: nombre, servicio y teléfono suelen bastar.
+- **Borra los contactos antiguos** que ya no necesitas, según el plazo que indiques en tu política.
+
+No soy abogado y esto no sustituye a un asesoramiento legal, pero son los puntos que reviso siempre antes de dejar funcionando una automatización con datos de clientes.
+
+## Preguntas frecuentes
+
+### ¿Necesito una web nueva para hacer esto?
+
+Normalmente no. Casi cualquier formulario se puede conectar, ya sea por webhook o leyendo el correo que envía. Solo hace falta rehacer algo cuando no tienes acceso a la web o el formulario no funciona bien. Si es tu caso, en mi página de [diseño web para pymes](/servicios/diseno-web-pymes-jaen-granada) explico cómo trabajo.
+
+### ¿Puedo usar mi número de WhatsApp de siempre?
+
+Para recibir los avisos, sí: el mensaje te llega a tu WhatsApp normal. Lo que no puedes hacer es automatizar el envío desde la app del móvil; para enviar de forma automática hace falta un número dado de alta en la API oficial de WhatsApp Business.
+
+### ¿Y si tengo varios formularios en la web?
+
+Mejor aún: todos pueden escribir en la misma hoja, con una columna "Origen" que indique de qué formulario viene cada contacto. Así ves qué páginas te traen más clientes.
+
+### ¿Sirve también para reservas?
+
+Para peticiones de reserva sencillas, sí. Pero si lo que necesitas es que el cliente elija día y hora y se bloquee el hueco, eso es un [sistema de reservas online](/servicios/sistema-reservas-online), no un formulario. En la web del [Hostal EstaciÓN Jaén](/projects/hostaleta-cion-jaen) monté las reservas directamente en la web para no depender del teléfono ni del correo.
+
+### ¿Puedo responder automáticamente con IA?
+
+Se puede añadir un paso que clasifique la petición o prepare un borrador de respuesta, pero yo no dejaría que conteste solo sin revisión. Primero asegúrate de que ningún contacto se pierde; después, si el volumen lo justifica, añade la IA.
+
+## Siguiente paso
+
+Si hoy los contactos de tu web llegan a un correo que miras cuando puedes, esta es una de las automatizaciones que más rápido se notan: dejas de perder clientes por no contestar a tiempo. En mi página de [automatización de procesos con n8n](/servicios/automatizacion-de-procesos) tienes más ejemplos de tareas repetitivas que se pueden quitar de encima de la misma forma.
+
+Trabajo con pymes y autónomos de Jaén y Granada y, en remoto, con el resto de España. Cuéntame cómo te llegan ahora los contactos en el [formulario de contacto](/contact) o escríbeme por WhatsApp al **644 359 089** y te digo cómo lo montaría en tu caso, sin compromiso.
