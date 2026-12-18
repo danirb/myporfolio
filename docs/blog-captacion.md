@@ -38,7 +38,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Google Business Profile para negocios de Granada: guía paso a paso
 - [web] WordPress, Wix o web a medida: qué le conviene a un pequeño negocio
 - [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
-- [web] Cómo recuperar el dominio y los accesos de tu web si la agencia no responde
 - [web] Migrar una web sin perder posiciones en Google: guía para dueños de negocio
 - [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
@@ -55,6 +54,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [ia] Clasificar correos de clientes con IA para que no se pierda ninguna petición
 - [auto] Mini CRM en Google Sheets para una pyme: seguimiento de presupuestos y recordatorios automáticos
 - [web] Formulario de contacto que convierte: qué campos pedir y cómo evitar el spam
+- [web] Correo profesional con tu dominio: cómo no perder los emails al cambiar de web o de proveedor
+- [web] Qué pedir por escrito al contratar una web: dominio, accesos, copias de seguridad y mantenimiento
 
 ## Publicados
 
@@ -63,3 +64,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-11 | perder-reservas-por-no-coger-el-telefono | sistema-reservas-online | perder reservas por no coger el teléfono
 - 2026-12-14 | extraer-datos-de-facturas-con-ia | inteligencia-artificial-para-empresas | extraer datos de facturas con ia
 - 2026-12-16 | conectar-formulario-web-google-sheets-whatsapp | automatizacion-de-procesos | conectar formulario web con google sheets
+- 2026-12-18 | recuperar-dominio-web-agencia-no-responde | diseno-web-pymes-jaen-granada | recuperar dominio web agencia no responde
