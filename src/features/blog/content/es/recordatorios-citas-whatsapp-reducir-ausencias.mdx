@@ -1,0 +1,142 @@
+---
+lang: 'es'
+title: 'Recordatorios de citas por WhatsApp para reducir ausencias'
+description: 'Clientes que reservan y no aparecen. Cómo montar recordatorios de citas por WhatsApp: opciones, qué mensaje enviar, cuándo y qué permisos necesitas.'
+pubDate: 2026-12-21
+heroImage:
+  url: '../../../../assets/blog/recordatorios-citas-whatsapp-reducir-ausencias.webp'
+  alt: 'Portada del artículo: Recordatorios de citas por WhatsApp para reducir ausencias'
+tags: ['recordatorios de citas', 'whatsapp business', 'reservas online', 'citas online', 'pymes']
+isDraft: false
+relatedPosts: ['es/perder-reservas-por-no-coger-el-telefono', 'es/conectar-formulario-web-google-sheets-whatsapp']
+---
+
+import InfoAlert from '@/features/blog/components/InfoAlert.astro';
+
+Son las diez de la mañana, tienes la camilla preparada, la silla libre o la mesa montada, y el cliente no aparece. No ha avisado. Le llamas y no lo coge, o te dice que "se le había olvidado por completo". Esa hora ya no la recuperas: no te ha dado tiempo a dársela a nadie.
+
+En negocios que trabajan con cita (fisioterapia, peluquería, estética, talleres, clases particulares, consultas), las ausencias no suelen venir de clientes con mala intención. Vienen de **olvidos** y de gente que sabía que no iba a poder ir pero **le daba pereza llamar para cancelar**. Las dos cosas se arreglan con lo mismo: un recordatorio que llegue a tiempo y que permita cancelar con un toque.
+
+Y si hay un canal que tus clientes miran seguro, es WhatsApp. En este artículo te explico qué opciones tienes para enviar recordatorios por WhatsApp, qué mensaje funciona, cuándo mandarlo y qué permisos necesitas para hacerlo bien.
+
+## Por qué el recordatorio reduce ausencias (y cuándo no)
+
+Un recordatorio hace tres cosas:
+
+1. **Rescata al que se ha olvidado.** Es el caso más común y el más fácil de resolver.
+2. **Convierte una ausencia en una cancelación.** El cliente que no puede ir te avisa porque responder "no puedo" a un mensaje cuesta menos que llamar. Y una cancelación con un día de margen es un hueco que puedes volver a llenar.
+3. **Te da información.** Si un cliente no contesta a ningún recordatorio, sabes que esa cita tiene riesgo y puedes llamarle tú antes.
+
+Lo que no hace es arreglar el cliente que reservó sin intención real de venir. Para ese caso hay otra herramienta: pedir una señal al reservar, que tiene sentido sobre todo en servicios largos o caros.
+
+## Las tres formas de enviar recordatorios por WhatsApp
+
+### 1. A mano, desde WhatsApp Business
+
+Es lo que hace la mayoría: por la tarde miras la agenda del día siguiente y escribes a cada cliente. La app gratuita de WhatsApp Business te ayuda con las **respuestas rápidas**: guardas el texto del recordatorio y lo insertas con un atajo, cambiando solo el nombre y la hora.
+
+- **A favor:** gratis y empiezas hoy.
+- **En contra:** depende de que tú te acuerdes cada día. La semana que vas a tope (justo cuando más citas tienes) es cuando se te olvida. Y con 15 o 20 citas al día son muchos minutos.
+
+Si tienes pocas citas y una agenda tranquila, puede bastar. Si no, es una tarea que pide automatizarse.
+
+### 2. Con la herramienta de reservas que ya usas
+
+Muchos programas de citas para clínicas, peluquerías o centros de estética incluyen recordatorios automáticos por email, SMS o WhatsApp. Antes de montar nada, **revisa qué incluye tu herramienta y en qué plan**: a veces el recordatorio por WhatsApp es un extra de pago, o se envía desde un número que no es el tuyo.
+
+- **A favor:** la cita y el recordatorio salen del mismo sitio, sin integraciones.
+- **En contra:** te ajustas a lo que la herramienta permite (texto, horario de envío, qué pasa cuando el cliente responde).
+
+### 3. Automatizado desde tu propia agenda o sistema de reservas
+
+Si tus citas viven en tu web, en Google Calendar o en un sistema propio, se puede conectar con la **API oficial de WhatsApp** (WhatsApp Business Platform) para que cada cita dispare su recordatorio sola. Se hace directamente o a través de una herramienta de automatización como n8n, que lee la agenda cada día y envía los mensajes que tocan.
+
+- **A favor:** tú decides el texto, el momento y qué pasa con la respuesta (por ejemplo, que si el cliente cancela se libere el hueco en la agenda y te llegue un aviso).
+- **En contra:** requiere configuración inicial y la API tiene sus propias reglas y costes, que veremos ahora.
+
+<InfoAlert title="Una sola agenda, siempre">
+  Ningún recordatorio automático funciona si tienes citas en una libreta, otras en el móvil y otras en un programa. El sistema solo puede avisar de lo que conoce. Unificar la agenda es el primer paso, no el último.
+</InfoAlert>
+
+## Lo que tienes que saber de la API de WhatsApp antes de automatizar
+
+Enviar un mensaje automático a un cliente que no te ha escrito antes no es como escribirle desde tu móvil. Meta pone tres condiciones:
+
+**Necesitas su permiso.** Según la [política de mensajes de WhatsApp Business](https://whatsappbusiness.com/policy/es-la/), solo puedes contactar a alguien por WhatsApp si te ha dado su número y has recibido su consentimiento. La [guía de Meta sobre el opt-in](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in) añade que debes indicar con claridad que la persona acepta recibir comunicaciones de tu negocio y con qué nombre de empresa. Puedes recogerlo en tu formulario de reserva, en papel o en persona.
+
+**El recordatorio va como plantilla aprobada.** Fuera de la ventana de 24 horas desde el último mensaje del cliente, solo se pueden enviar **plantillas** revisadas por Meta. Los recordatorios de cita encajan en la categoría de **utilidad** (mensajes relacionados con algo que el cliente ha pedido), siempre que no los mezcles con promociones. Si añades "y aprovecha un 20% en tu próximo tratamiento", pasa a ser marketing.
+
+**Se paga por mensaje entregado.** Según la [página de precios de WhatsApp Business Platform](https://whatsappbusiness.com/es-la/products/platform-pricing/?lang=es_LA), Meta cobra cuando el mensaje se entrega, con tarifas que dependen del país del destinatario y de la categoría. Los mensajes de servicio y los de utilidad enviados en respuesta al cliente dentro de esa ventana no se cobran. Consulta la tarifa de España en esa misma página antes de decidir, porque cambia con el tiempo.
+
+Además de las normas de Meta está el RGPD: el teléfono de tu cliente es un dato personal, así que tienes que informarle de para qué lo usas. Si tienes dudas sobre tu caso concreto, la [Agencia Española de Protección de Datos](https://www.aepd.es/) tiene guías pensadas para pymes y autónomos.
+
+## Qué mensaje enviar: plantilla que funciona
+
+Un buen recordatorio es corto, se lee en la notificación sin abrir el chat y da una salida fácil si el cliente no puede ir. Por ejemplo:
+
+> Hola, Marta. Te recordamos tu cita en Fisioterapia Alameda mañana, martes, a las 17:30.
+> ¿Puedes venir? Responde **SÍ** para confirmar o **NO** si necesitas cambiarla y te buscamos otro hueco.
+
+Lo que tiene que llevar:
+
+- **Nombre del negocio**, porque muchos clientes no tienen tu número guardado.
+- **Día de la semana y hora**, no solo la fecha. "Mañana, martes" se entiende al momento; "el 22/12" obliga a pensar.
+- **Una pregunta con respuesta de una palabra** o botones de confirmar y cancelar (la API permite botones en las plantillas).
+- **Dirección o indicaciones** solo si es la primera visita o si sueles tener gente que se pierde.
+
+Lo que sobra: promociones, enlaces a redes sociales y párrafos sobre tu política de cancelación (si la tienes, basta con una línea).
+
+## Cuándo enviarlo
+
+No hay una hora mágica, pero sí un criterio: **el recordatorio tiene que llegar con margen para que puedas recolocar el hueco.**
+
+- **Citas de mañana:** el día anterior, a media tarde. Si lo mandas a las once de la noche, molesta; si lo mandas a las nueve de la mañana del mismo día, ya no te da tiempo a llenar el hueco.
+- **Citas reservadas con semanas de antelación:** un recordatorio el día anterior y, si quieres, otro unos días antes.
+- **Primeras visitas:** son las que más fallan. Un mensaje de confirmación al reservar (con la dirección) y el recordatorio de la víspera.
+
+Mide durante un mes cuántas ausencias tienes con el horario que elijas y ajusta. Tus datos valen más que cualquier recomendación general.
+
+## Qué hacer con las respuestas
+
+Aquí es donde muchos sistemas se quedan cortos. Enviar el recordatorio es fácil; lo que marca la diferencia es qué pasa después:
+
+- **Responde SÍ:** marca la cita como confirmada. No hace falta que contestes.
+- **Responde NO:** libera el hueco cuanto antes y ofrécele otra hora. Si tienes lista de espera, avisa al siguiente.
+- **No responde:** es la cita con más riesgo. Una llamada rápida por la mañana te saca de dudas.
+
+Con un sistema automatizado, las dos primeras se pueden resolver solas: la respuesta del cliente actualiza la agenda y a ti te llega un aviso solo cuando hay algo que hacer. Es el mismo principio que explico en [cómo conectar tu formulario web con Google Sheets y WhatsApp](/blog/es/conectar-formulario-web-google-sheets-whatsapp): que la información vaya sola a donde tiene que ir y tú solo intervengas cuando hace falta.
+
+## Errores habituales
+
+- **Mandar el recordatorio desde un número distinto al tuyo** sin decir quién eres. El cliente no lo reconoce y lo ignora, o lo bloquea.
+- **No ofrecer forma de cancelar.** Si el mensaje solo dice "te esperamos", el que no puede venir sigue sin avisar.
+- **Automatizar sin unificar la agenda.** Recordatorios de citas que ya se habían cambiado a mano generan más confusión que ausencias.
+- **No respetar al que pide no recibir más mensajes.** Es una obligación de la política de WhatsApp, no una cortesía.
+
+## Preguntas frecuentes
+
+### ¿Puedo enviar recordatorios automáticos con la app gratuita de WhatsApp Business?
+
+La app está pensada para conversar a mano: te ayuda con respuestas rápidas y mensajes de ausencia, pero no conecta con tu agenda para enviar un recordatorio por cada cita. Para eso necesitas la API oficial de WhatsApp, directamente o a través de tu herramienta de reservas.
+
+### ¿Es mejor WhatsApp, SMS o email?
+
+Depende de tus clientes, pero WhatsApp tiene a su favor que la mayoría lo mira a diario y que pueden responder en el mismo chat. El email funciona bien como confirmación con todos los detalles; el recordatorio de la víspera suele funcionar mejor en el móvil.
+
+### ¿Tengo que pedir permiso a los clientes que ya tengo?
+
+Para enviarles mensajes automáticos por la API, Meta exige que hayan aceptado recibir comunicaciones de tu negocio. Lo más sencillo es añadir una casilla en tu formulario de reserva y, para los clientes habituales, pedírselo en la próxima visita.
+
+### ¿Cuánto cuesta enviar cada recordatorio?
+
+Meta cobra por mensaje entregado según el país y la categoría; la tarifa actual está en su [página de precios](https://whatsappbusiness.com/es-la/products/platform-pricing/?lang=es_LA). A eso se suma, si lo usas, el coste del proveedor o de la herramienta de reservas. Cuántos mensajes envías depende de tus citas, así que el cálculo es fácil de hacer con tu agenda real.
+
+### ¿Me sirve si tengo un hotel o un hostal?
+
+Sí, con matices: en alojamiento el recordatorio suele ser una confirmación previa a la llegada con la hora de check-in y cómo llegar. En la web del [Hostal EstaciÓN de Jaén](/projects/hostaleta-cion-jaen) integré el motor de reservas en la propia web; ese tipo de sistema es el punto de partida para automatizar después los avisos al huésped.
+
+## Siguiente paso
+
+Si cada semana tienes huecos vacíos por clientes que no aparecen, lo primero que revisaría contigo es dónde está tu agenda hoy y si se puede conectar con WhatsApp. A veces basta con activar algo que tu herramienta ya incluye; otras conviene un [sistema de reservas online](/servicios/sistema-reservas-online) con recordatorios integrados, o una [automatización con n8n](/servicios/automatizacion-de-procesos) sobre la agenda que ya usas.
+
+Trabajo con negocios de Jaén y Granada y, en remoto, con el resto de España. Cuéntame tu caso en el [formulario de contacto](/contact) o escríbeme por WhatsApp al **644 359 089** y te digo qué haría en tu negocio, sin compromiso.

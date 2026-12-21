@@ -41,7 +41,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Migrar una web sin perder posiciones en Google: guía para dueños de negocio
 - [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
-- [reservas] Recordatorios por WhatsApp para reducir ausencias en citas
 - [reservas] Cobrar señal al reservar: cuándo compensa y cómo hacerlo sin perder clientes
 - [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
 - [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
@@ -56,6 +55,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Formulario de contacto que convierte: qué campos pedir y cómo evitar el spam
 - [web] Correo profesional con tu dominio: cómo no perder los emails al cambiar de web o de proveedor
 - [web] Qué pedir por escrito al contratar una web: dominio, accesos, copias de seguridad y mantenimiento
+- [reservas] Lista de espera automática: cómo rellenar los huecos cuando un cliente cancela
+- [auto] Avisos automáticos a clientes cuando su pedido o reparación está listo (talleres, tiendas, servicios técnicos)
 
 ## Publicados
 
@@ -65,3 +66,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-14 | extraer-datos-de-facturas-con-ia | inteligencia-artificial-para-empresas | extraer datos de facturas con ia
 - 2026-12-16 | conectar-formulario-web-google-sheets-whatsapp | automatizacion-de-procesos | conectar formulario web con google sheets
 - 2026-12-18 | recuperar-dominio-web-agencia-no-responde | diseno-web-pymes-jaen-granada | recuperar dominio web agencia no responde
+- 2026-12-21 | recordatorios-citas-whatsapp-reducir-ausencias | sistema-reservas-online | recordatorios de citas por whatsapp
