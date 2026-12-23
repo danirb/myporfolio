@@ -44,7 +44,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [reservas] Cobrar señal al reservar: cuándo compensa y cómo hacerlo sin perder clientes
 - [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
 - [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
-- [ia] Chatbot para la web de tu negocio: cuándo merece la pena
 - [ia] IA y RGPD: qué datos de clientes puedes meter en ChatGPT y cuáles no
 - [auto] Automatizar facturas y cobros pendientes en una pyme
 - [auto] n8n vs Zapier vs Make para una pyme: comparativa y costes
@@ -57,6 +56,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Qué pedir por escrito al contratar una web: dominio, accesos, copias de seguridad y mantenimiento
 - [reservas] Lista de espera automática: cómo rellenar los huecos cuando un cliente cancela
 - [auto] Avisos automáticos a clientes cuando su pedido o reparación está listo (talleres, tiendas, servicios técnicos)
+- [web] Página de preguntas frecuentes que vende: cómo escribirla a partir de lo que te preguntan los clientes (SEO + conversión)
+- [ia] Responder reseñas de Google con ayuda de IA sin sonar a robot
 
 ## Publicados
 
@@ -67,3 +68,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-16 | conectar-formulario-web-google-sheets-whatsapp | automatizacion-de-procesos | conectar formulario web con google sheets
 - 2026-12-18 | recuperar-dominio-web-agencia-no-responde | diseno-web-pymes-jaen-granada | recuperar dominio web agencia no responde
 - 2026-12-21 | recordatorios-citas-whatsapp-reducir-ausencias | sistema-reservas-online | recordatorios de citas por whatsapp
+- 2026-12-23 | chatbot-para-web-de-negocio | inteligencia-artificial-para-empresas | chatbot para web de negocio
