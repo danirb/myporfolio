@@ -1,0 +1,132 @@
+---
+lang: 'es'
+title: 'Automatizar recordatorios de facturas impagadas'
+description: 'Cómo montar avisos automáticos de cobro para que ninguna factura vencida se quede olvidada: qué enviar, cuándo, desde dónde y qué dice la ley de morosidad.'
+pubDate: 2026-12-25
+heroImage:
+  url: '../../../../assets/blog/automatizar-recordatorios-facturas-impagadas.webp'
+  alt: 'Portada del artículo: Automatizar recordatorios de facturas impagadas'
+tags: ['automatización', 'n8n', 'facturas', 'cobros', 'pymes']
+isDraft: false
+relatedPosts: ['es/conectar-formulario-web-google-sheets-whatsapp', 'es/extraer-datos-de-facturas-con-ia', 'es/n8n-en-vps']
+---
+
+import InfoAlert from '@/features/blog/components/InfoAlert.astro';
+
+Emites la factura, la mandas por correo y sigues con tu trabajo. Pasan treinta días, luego cuarenta. Un día, revisando el banco, te das cuenta de que tres clientes no han pagado. Uno porque se le pasó, otro porque la factura se le quedó en la bandeja de spam y el tercero porque sabe que no le vas a reclamar.
+
+En muchas pymes y autónomos nadie se encarga de los cobros: se reclama cuando alguien se acuerda, y a veces da apuro hacerlo. El resultado es dinero que ya has ganado y que no está en tu cuenta.
+
+Este artículo explica cómo montar recordatorios automáticos de facturas pendientes: qué mensajes enviar y cuándo, de dónde saca la automatización los datos y qué conviene saber de la ley de morosidad antes de escribir el primer aviso.
+
+## Por qué las facturas se quedan sin cobrar
+
+Antes de automatizar nada, merece la pena ver dónde falla el proceso. Casi siempre es una de estas cosas:
+
+- **Nadie revisa los vencimientos.** La factura sale, pero no hay una lista de "pendientes de cobro" que alguien mire cada semana.
+- **El cliente no la ha visto.** Se envió a un correo genérico, a una persona que ya no está o acabó en spam.
+- **Reclamar da pereza o vergüenza.** Sobre todo con clientes de confianza. Se va dejando y, cuanto más tiempo pasa, más incómodo resulta.
+- **No está claro cómo pagar.** Falta el IBAN, la fecha de vencimiento o el número de factura que hay que poner en la transferencia.
+
+Una automatización resuelve los tres primeros: revisa los vencimientos todos los días, vuelve a enviar la información y reclama con un tono neutro, sin que tengas que pasar el mal rato. El cuarto lo arreglas tú una vez, en la plantilla de la factura.
+
+## Lo que dice la ley de morosidad (resumen práctico)
+
+Si tus clientes son empresas o autónomos, te afecta la [Ley 3/2004, de lucha contra la morosidad en las operaciones comerciales](https://www.boe.es/eli/es/l/2004/12/29/3). Según su texto consolidado en el BOE:
+
+- **Plazo por defecto:** si no habéis pactado otra cosa, el cliente tiene 30 días naturales desde que recibe la mercancía o el servicio (artículo 4.1).
+- **Plazo máximo:** se puede pactar un plazo mayor, pero nunca superior a 60 días naturales (artículo 4.3).
+- **Intereses de demora:** se devengan automáticamente al vencer el plazo, sin necesidad de aviso ni reclamación previa (artículo 5). Si no habéis pactado un tipo, se aplica el del Banco Central Europeo más ocho puntos (artículo 7).
+- **Costes de cobro:** además, puedes reclamar una cantidad fija de 40 euros por los costes de cobro (artículo 8), salvo que el deudor no sea responsable del retraso.
+
+Dos matices importantes. Esta ley **no se aplica a las operaciones con consumidores** (artículo 3), así que si vendes a particulares no te sirve de referencia. Y que tengas derecho a esos intereses no significa que te convenga exigirlos en el primer recordatorio: con un buen cliente que se ha despistado, mencionarlos puede estropear la relación. Lo normal es reservarlos para cuando el retraso ya es serio.
+
+<InfoAlert title="No soy abogado">
+  Esto es un resumen para entender el marco general. Si tienes un impago importante o dudas sobre un contrato concreto, consúltalo con tu gestoría o con un abogado antes de reclamar intereses.
+</InfoAlert>
+
+## Cómo funciona un sistema de recordatorios automáticos
+
+La idea es que una herramienta revise cada mañana tus facturas pendientes y, según los días que falten o hayan pasado desde el vencimiento, envíe el mensaje que toca. Tiene tres piezas.
+
+### 1. La lista de facturas pendientes
+
+La automatización necesita saber qué facturas hay, de quién, por cuánto, cuándo vencen y si ya están pagadas. Hay varias opciones según cómo factures:
+
+- **Programa de facturación con API** (Holded, Quipu, Sage, Contasimple y similares). Muchos permiten consultar las facturas pendientes desde otra herramienta. Algunos ya traen recordatorios propios: si los tuyos existen y te sirven, actívalos y no compliques más las cosas.
+- **Excel o Google Sheets.** Muy habitual en negocios pequeños. Basta con una hoja con columnas fijas: número, cliente, email, importe, fecha de emisión, fecha de vencimiento, estado y fecha del último aviso. Si ya usas Sheets para los contactos de la web, como explico en [cómo conectar tu formulario con Google Sheets y WhatsApp](/blog/es/conectar-formulario-web-google-sheets-whatsapp), te resultará familiar.
+- **Facturas en PDF sin más.** Si solo tienes los PDF en una carpeta, primero hay que sacar los datos. Para eso te sirve la guía sobre [extraer datos de facturas con IA](/blog/es/extraer-datos-de-facturas-con-ia).
+
+### 2. El calendario de avisos
+
+Este es un calendario razonable para empezar. Ajusta los días a tus plazos y a tu tipo de cliente:
+
+| Momento | Mensaje | Tono |
+| --- | --- | --- |
+| 3 días antes del vencimiento | "Te recuerdo que la factura X vence el día Y" | Informativo |
+| Día del vencimiento | "Hoy vence la factura X. Aquí tienes los datos de pago" | Neutro |
+| 7 días después | "No nos consta el pago de la factura X. ¿Puedes revisarlo?" | Directo |
+| 15-20 días después | Aviso a ti, no al cliente: toca llamar | Personal |
+
+El aviso previo al vencimiento es el que más se suele olvidar y uno de los más útiles: llega cuando el cliente todavía puede pagar a tiempo y no suena a reclamación.
+
+A partir del tercer mensaje automático, deja de insistir por correo. Un cuarto o quinto email automático no aporta nada; a esas alturas hace falta una llamada, y la automatización lo que tiene que hacer es avisarte a ti para que la hagas.
+
+### 3. El envío
+
+El canal más habitual es el correo, enviado desde tu dirección de siempre para que el cliente pueda responder. Cada mensaje debería incluir:
+
+- Número de factura, importe y fecha de vencimiento.
+- El PDF adjunto o un enlace para descargarlo.
+- Cómo pagar: IBAN, Bizum o enlace de pago si lo tienes.
+- Una frase para el caso de que ya haya pagado: "Si ya la has abonado, ignora este mensaje y disculpa la molestia".
+
+También se puede avisar por WhatsApp, pero para enviar mensajes automáticos hace falta la API oficial de WhatsApp Business, con plantillas aprobadas por Meta y coste por mensaje. Lo explico con detalle en el artículo del formulario enlazado arriba.
+
+## Un ejemplo de flujo con n8n
+
+Yo suelo montar estas automatizaciones con [n8n](https://n8n.io), instalado en un servidor del propio cliente. Para un negocio que lleva sus facturas en Google Sheets, el flujo quedaría así:
+
+1. **Programación diaria:** se ejecuta todos los días laborables a las 9:00.
+2. **Lectura de la hoja:** coge las facturas cuyo estado no sea "Pagada".
+3. **Cálculo de días:** compara la fecha de vencimiento con la de hoy y decide qué aviso toca, si toca alguno.
+4. **Control de duplicados:** comprueba la columna "último aviso" para no mandar el mismo mensaje dos veces.
+5. **Envío del correo** con la plantilla correspondiente y la factura adjunta.
+6. **Actualización de la hoja:** anota la fecha y el tipo de aviso enviado.
+7. **Resumen para ti:** un mensaje por Telegram o email con lo que se ha enviado y qué clientes toca llamar.
+
+Lo que no hace este flujo, y conviene que no haga, es marcar facturas como pagadas por su cuenta adivinando a partir de un importe. Eso lo haces tú al conciliar el banco, o se conecta con el banco o con el programa de facturación si ofrecen esa información de forma fiable.
+
+Si quieres ver la parte técnica de la instalación, tienes la guía de [n8n en un VPS](/blog/es/n8n-en-vps). Y si prefieres que te lo deje montado y documentado, es justo lo que hago en mi servicio de [automatización de procesos para pymes](/servicios/automatizacion-de-procesos).
+
+## Errores que conviene evitar
+
+- **Reclamar una factura ya pagada.** Es el fallo que más molesta al cliente. Mantén el estado al día y añade siempre la frase de "si ya has pagado, ignora este mensaje".
+- **Un tono demasiado duro desde el principio.** Los primeros avisos son recordatorios, no reclamaciones. La firmeza se reserva para la llamada.
+- **Mensajes que parecen spam.** Asunto claro ("Factura 2026-118 – vence el 15 de enero"), tu nombre como remitente y nada de mayúsculas ni signos de exclamación.
+- **No enterarte de que ha dejado de funcionar.** Si caduca el acceso a la hoja o al correo, los avisos dejan de salir sin que nadie lo note. El resumen diario sirve también para esto: si un día no llega, algo falla.
+- **Automatizar con clientes que necesitan trato personal.** Si un cliente grande paga siempre a 60 días por su propio proceso interno, exclúyelo de los avisos o adapta su calendario.
+
+## Preguntas frecuentes
+
+### ¿Sirve si vendo a particulares?
+
+Sí, los recordatorios funcionan igual y suelen ser bien recibidos. Lo que no aplica es la ley de morosidad, que excluye las operaciones con consumidores. Para particulares, el aviso previo al vencimiento y uno el día que vence suelen ser suficientes.
+
+### ¿Puedo hacerlo si facturo con Excel?
+
+Sí. Lo más práctico es pasar el Excel a Google Sheets o a un archivo en la nube que la automatización pueda leer, y respetar siempre las mismas columnas. Si cada mes cambias el formato, ninguna automatización va a funcionar bien.
+
+### ¿Mi programa de facturación no hace ya esto?
+
+Algunos sí. Revisa la configuración antes de montar nada aparte. Una automatización propia compensa cuando tu programa no lo permite, cuando quieres avisos por otros canales o cuando necesitas combinar datos de varios sitios (por ejemplo, facturas de un programa y cobros de otro).
+
+### ¿Y si tengo una academia o cobro cuotas mensuales?
+
+Es un caso muy parecido, con recibos que se repiten cada mes. En [Aprendesk](/projects/aprendesk), el software que he desarrollado para academias, los cobros y la facturación forman parte de la propia herramienta precisamente para no depender de una hoja aparte. Nació como herramienta interna de [Jaén Aprende](/projects/jaena-aprende), una academia real.
+
+## Siguiente paso
+
+Si hoy los cobros dependen de que te acuerdes de revisar el banco, esta es una automatización sencilla que se nota en la cuenta. Empieza por tener una lista fiable de facturas pendientes; con eso, el resto se monta en poco tiempo.
+
+Trabajo con pymes y autónomos de Jaén y Granada y, en remoto, con el resto de España. Cuéntame cómo facturas ahora en el [formulario de contacto](/contact) o escríbeme por WhatsApp al **644 359 089** y te digo cómo lo montaría en tu caso, sin compromiso.

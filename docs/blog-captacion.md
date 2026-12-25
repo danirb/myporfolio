@@ -45,7 +45,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
 - [ia] 5 tareas de una pyme que la IA ya puede hacer (y 3 que todavía no)
 - [ia] IA y RGPD: qué datos de clientes puedes meter en ChatGPT y cuáles no
-- [auto] Automatizar facturas y cobros pendientes en una pyme
 - [auto] n8n vs Zapier vs Make para una pyme: comparativa y costes
 - [auto] Automatizaciones para academias: matrículas, recibos y avisos a familias
 - [auto] Correo de facturas automático: cómo organizar las facturas de proveedores que llegan por email
@@ -58,6 +57,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [auto] Avisos automáticos a clientes cuando su pedido o reparación está listo (talleres, tiendas, servicios técnicos)
 - [web] Página de preguntas frecuentes que vende: cómo escribirla a partir de lo que te preguntan los clientes (SEO + conversión)
 - [ia] Responder reseñas de Google con ayuda de IA sin sonar a robot
+- [auto] Conciliar cobros del banco con tus facturas de forma automática (sin marcar pagos a ciegas)
+- [reservas] Pago por adelantado en reservas para particulares: Bizum, tarjeta o transferencia
 
 ## Publicados
 
@@ -69,3 +70,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-18 | recuperar-dominio-web-agencia-no-responde | diseno-web-pymes-jaen-granada | recuperar dominio web agencia no responde
 - 2026-12-21 | recordatorios-citas-whatsapp-reducir-ausencias | sistema-reservas-online | recordatorios de citas por whatsapp
 - 2026-12-23 | chatbot-para-web-de-negocio | inteligencia-artificial-para-empresas | chatbot para web de negocio
+- 2026-12-25 | automatizar-recordatorios-facturas-impagadas | automatizacion-de-procesos | automatizar recordatorios de facturas impagadas
