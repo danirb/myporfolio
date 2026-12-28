@@ -1,0 +1,152 @@
+---
+lang: 'es'
+title: 'Cambiar de web sin perder posicionamiento en Google'
+description: 'Vas a rehacer la web de tu negocio y te da miedo desaparecer de Google. Qué se pierde, qué no y los pasos para hacer el cambio sin perder visitas.'
+pubDate: 2026-12-28
+heroImage:
+  url: '../../../../assets/blog/cambiar-web-sin-perder-posicionamiento.webp'
+  alt: 'Portada del artículo: Cambiar de web sin perder posicionamiento en Google'
+tags: ['diseño web', 'SEO', 'migración web', 'Google Search Console', 'pymes']
+isDraft: false
+relatedPosts: ['es/web-kit-digital-no-sale-en-google', 'es/recuperar-dominio-web-agencia-no-responde']
+---
+
+import InfoAlert from '@/features/blog/components/InfoAlert.astro';
+
+Tu web tiene años, se ve antigua, va lenta en el móvil o la hizo una agencia que ya no responde. Quieres una nueva. Pero hay algo que te frena: ahora, cuando alguien busca tu servicio en tu ciudad, sales. Poco o mucho, pero sales. Y te han contado de negocios que cambiaron de web y, de un mes para otro, dejaron de recibir llamadas.
+
+Ese miedo tiene base. Cambiar de web puede costarte posiciones en Google, pero casi siempre por errores concretos que se pueden evitar. Este artículo explica qué es lo que de verdad se pierde en un cambio de web, qué no y qué pasos seguir (o exigir a quien te haga la web nueva) para que el cambio no te cueste clientes.
+
+## Qué tiene Google guardado de tu web actual
+
+Google no posiciona "tu web" en abstracto. Posiciona **páginas concretas**, cada una con su dirección. Por ejemplo:
+
+- `tunegocio.es/fisioterapia-deportiva`
+- `tunegocio.es/blog/como-recuperarse-de-un-esguince`
+- `tunegocio.es/contacto`
+
+Cada una de esas direcciones (URL) ha ido acumulando señales con el tiempo: enlaces desde otras webs, clics desde los resultados, el contenido que Google ya ha leído y entendido. Cuando cambias de web, lo que está en juego es qué pasa con cada una de esas direcciones.
+
+Si la web nueva mantiene las mismas direcciones, o si cada dirección antigua lleva automáticamente a su equivalente nueva, Google entiende que es el mismo negocio con otra cara. Si las direcciones antiguas desaparecen sin más, Google se encuentra con páginas que ya no existen y lo que habían acumulado se pierde.
+
+## Los errores que hacen caer una web al cambiarla
+
+En la práctica, las caídas suelen venir de alguno de estos fallos:
+
+### Las direcciones cambian y nadie redirige
+
+Es el más habitual. La web antigua tenía `/servicios/limpieza-de-oficinas` y la nueva tiene `/limpieza`. Nadie configura que la primera lleve a la segunda. Quien llega desde Google o desde un enlace antiguo ve un error 404 ("página no encontrada") y se va.
+
+### Se borran páginas que traían visitas
+
+Al rehacer la web se aprovecha para "simplificar" y desaparecen páginas: entradas de blog antiguas, una página por cada servicio, una página por cada pueblo donde trabajas. Algunas sobraban, pero otras eran justo las que te traían clientes. Sin datos, se borran a ciegas.
+
+### Se cambia de dominio sin necesidad
+
+Pasar de `tunegocio.com` a `tunegocio-granada.es` porque la agencia nueva "lo prefiere" o porque el antiguo lo tiene la agencia anterior. Cambiar de dominio es el cambio más delicado de todos. Si el problema es que no controlas tu dominio, primero conviene [recuperarlo](/blog/es/recuperar-dominio-web-agencia-no-responde) antes de plantearte otro.
+
+### La web nueva se publica con el bloqueo puesto
+
+Mientras se construye, la web nueva suele estar marcada para que Google no la indexe. Es correcto durante el desarrollo. El problema es cuando se publica y nadie quita ese bloqueo. Pasan semanas sin que nadie entienda por qué ha desaparecido todo.
+
+### Los textos que funcionaban se sustituyen por textos bonitos
+
+La web antigua decía "Fontanero en Jaén, urgencias 24 horas" y la nueva dice "Soluciones integrales para tu hogar". Queda más elegante, pero ya no dice lo que la gente busca.
+
+## Qué dice Google sobre cambiar de web
+
+Google tiene una guía oficial sobre [cómo trasladar un sitio con cambios de URL](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=es). Lo más útil para un dueño de negocio, resumido:
+
+- Recomienda **redirecciones permanentes desde el servidor** de las URL antiguas a las nuevas, y dice que las redirecciones 301 y otras permanentes "no afectarán negativamente a tu PageRank".
+- Advierte de que es normal que **el posicionamiento fluctúe temporalmente** durante el traslado, y que en sitios medianos Google puede tardar "varias semanas o más" en mostrar las URL nuevas en lugar de las antiguas.
+- Aconseja mantener las redirecciones el máximo tiempo posible, como mínimo un año.
+- Indica que enviar un sitemap acelera el proceso.
+
+En su página sobre [redirecciones y la Búsqueda de Google](https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=es-419) aclara que los códigos 301 y 308 indican que la página se ha trasladado de forma permanente, y que el redireccionamiento desde el servidor es el que Google interpreta mejor.
+
+Traducido: si se hace bien, lo esperable es un periodo de ajuste, no perderlo todo.
+
+<InfoAlert title="Lo que nadie te puede garantizar">
+  Nadie puede prometerte que no vas a bajar ni un puesto durante el cambio, porque el propio Google avisa de que habrá fluctuaciones. Lo que sí se puede asegurar es que no se pierde nada por descuido: ninguna página con visitas sin redirigir y ningún bloqueo olvidado.
+</InfoAlert>
+
+## Paso a paso para cambiar de web sin perder posicionamiento
+
+### 1. Antes de tocar nada, haz una foto de lo que tienes
+
+Si tu web está dada de alta en [Google Search Console](https://search.google.com/search-console) (si no lo está, hazlo ya; es gratis), entra en el informe de **Rendimiento** y exporta las páginas que reciben clics y las búsquedas por las que apareces. Esa lista es tu punto de partida: son las páginas que no se pueden perder.
+
+Si no tienes Search Console, busca en Google `site:tunegocio.es` y apunta las páginas que aparecen. Es menos preciso, pero mejor que nada.
+
+### 2. Haz la lista de direcciones antiguas y nuevas
+
+Es una hoja de cálculo con dos columnas: dirección antigua y a qué dirección nueva tiene que llevar. Cada página antigua con visitas debe tener su destino equivalente, no la página de inicio por defecto. Si la página de "reformas de baños" desaparece, lo lógico es que lleve a la nueva página de reformas, no a la portada.
+
+Si una página antigua ya no tiene ningún equivalente y no traía visitas, puede desaparecer. Google indica que esas páginas deben devolver un error 404 o 410.
+
+### 3. Mantén el dominio si puedes
+
+Cambiar el diseño, el gestor de contenidos o el hosting es mucho menos arriesgado que cambiar el dominio. Si tienes que cambiarlo sí o sí, Search Console tiene una herramienta específica de cambio de dirección que forma parte del proceso, y las redirecciones del dominio antiguo al nuevo pasan a ser imprescindibles.
+
+### 4. Conserva lo que funcionaba en los textos
+
+Antes de reescribir, mira en el informe de Search Console por qué búsquedas apareces. Si una página posiciona por "dentista infantil en Granada", la página nueva tiene que seguir hablando de eso con esas palabras, en el título y en el texto. Puedes mejorar el diseño y la redacción, pero no cambiar el tema.
+
+### 5. Revisa la web nueva antes de publicarla
+
+Antes del cambio, quien te haga la web debería comprobar al menos:
+
+- Que la web nueva ya no está bloqueada para Google.
+- Que cada dirección antigua de tu lista redirige a su página nueva con un 301.
+- Que los títulos y descripciones de cada página están escritos, no en blanco ni repetidos.
+- Que la web se ve bien y carga rápido en el móvil.
+- Que el formulario de contacto, el teléfono y el botón de WhatsApp funcionan.
+
+### 6. El día del cambio y las semanas siguientes
+
+Cuando la web nueva esté publicada, envía el sitemap nuevo desde Search Console y revisa durante las semanas siguientes el informe de páginas: si aparecen errores 404 de direcciones que se olvidaron, se añade la redirección que falta. También conviene actualizar la dirección de la web en tu ficha de Google Business Profile y en los directorios donde aparezcas, si alguna página ha cambiado.
+
+## Un ejemplo: rehacer la web de un alojamiento
+
+En la web del [Hostal EstaciÓN de Jaén](/projects/hostaleta-cion-jaen) el objetivo era que la gente que busca alojamiento en Jaén la encontrara y pudiera reservar directamente. En un proyecto así, la web es una fuente de reservas, así que cualquier cambio de estructura se plantea pensando primero en qué páginas atraen búsquedas (la portada, las habitaciones, la ubicación) y en que sigan siendo accesibles con la misma intención y el mismo contenido útil.
+
+Ese es el criterio que aplico al rehacer cualquier web: el diseño nuevo se adapta a lo que ya funciona, no al revés.
+
+## Si tu web actual es del Kit Digital
+
+Muchas de las webs que se están rehaciendo ahora son las que se hicieron con el Kit Digital y [no terminan de aparecer en Google](/blog/es/web-kit-digital-no-sale-en-google). En esos casos hay dos situaciones:
+
+- **La web antigua nunca posicionó**: el riesgo del cambio es bajo, porque hay poco que perder. Aun así, mantén el dominio y redirige las direcciones antiguas.
+- **La web posiciona algo, aunque sea poco**: trátala con el mismo cuidado que cualquier otra. Esas pocas páginas con visitas son las primeras que hay que conservar.
+
+En los dos casos, lo primero es asegurarte de que el dominio está a tu nombre y de que tienes acceso a Search Console.
+
+## Preguntas frecuentes
+
+### ¿Cuánto tiempo tarda Google en recuperar las posiciones después del cambio?
+
+No hay un plazo fijo. Google habla de "varias semanas o más" para sitios medianos, y más en sitios grandes. Si al cabo de unas semanas una página concreta sigue sin aparecer, lo normal es que haya un problema técnico (una redirección mal hecha, un bloqueo) que hay que revisar.
+
+### ¿Pierdo posicionamiento si cambio de WordPress a otra tecnología?
+
+La tecnología en sí no es el problema. Lo que importa es que las direcciones, los contenidos y las redirecciones se mantengan. Una web hecha a medida puede posicionar igual o mejor que un WordPress si está bien construida y es rápida.
+
+### ¿Y si cambio de hosting pero dejo la misma web?
+
+Si las direcciones y el dominio no cambian, para Google es la misma web. Lo que hay que vigilar es que no haya cortes durante el cambio y que la web siga siendo igual de rápida o más.
+
+### ¿Puedo redirigir todas las páginas antiguas a la portada?
+
+Se puede, pero no es lo recomendable. Si alguien busca un servicio concreto y acaba en la portada, Google lo entiende como una página que ya no existe. Cada página antigua con visitas debería llevar a su equivalente más parecido.
+
+### ¿Cuánto tiempo tengo que mantener las redirecciones?
+
+Google recomienda mantenerlas todo el tiempo posible, normalmente al menos un año. En la práctica, si no molestan, lo sensato es no quitarlas nunca.
+
+## ¿Vas a cambiar de web y no quieres perder clientes?
+
+Si estás pensando en rehacer la web de tu negocio, puedo revisar primero qué páginas te traen visitas y planificar el cambio para conservarlas. Soy desarrollador freelance, de Jaén y afincado en Granada, y trabajo con negocios de ambas provincias y en remoto con el resto de España.
+
+Aquí tienes cómo trabajo en [diseño web y SEO para pymes en Jaén y Granada](/servicios/diseno-web-pymes-jaen-granada): webs rápidas, con SEO local desde el principio y con el dominio, el código y los accesos a tu nombre.
+
+👉 [Escríbeme desde el formulario de contacto](/contact) o mándame un WhatsApp al **644 359 089** y vemos, sin compromiso, cómo hacer el cambio sin perder lo que ya tienes.

@@ -38,7 +38,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Google Business Profile para negocios de Granada: guía paso a paso
 - [web] WordPress, Wix o web a medida: qué le conviene a un pequeño negocio
 - [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
-- [web] Migrar una web sin perder posiciones en Google: guía para dueños de negocio
 - [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
 - [reservas] Cobrar señal al reservar: cuándo compensa y cómo hacerlo sin perder clientes
@@ -59,6 +58,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [ia] Responder reseñas de Google con ayuda de IA sin sonar a robot
 - [auto] Conciliar cobros del banco con tus facturas de forma automática (sin marcar pagos a ciegas)
 - [reservas] Pago por adelantado en reservas para particulares: Bizum, tarjeta o transferencia
+- [web] Pasar la web de HTTP a HTTPS y quitar el aviso de "no seguro": qué tiene que hacer tu proveedor
+- [web] Cómo leer el informe de Rendimiento de Search Console si no eres técnico: qué búsquedas te traen clientes
 
 ## Publicados
 
@@ -71,3 +72,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-21 | recordatorios-citas-whatsapp-reducir-ausencias | sistema-reservas-online | recordatorios de citas por whatsapp
 - 2026-12-23 | chatbot-para-web-de-negocio | inteligencia-artificial-para-empresas | chatbot para web de negocio
 - 2026-12-25 | automatizar-recordatorios-facturas-impagadas | automatizacion-de-procesos | automatizar recordatorios de facturas impagadas
+- 2026-12-28 | cambiar-web-sin-perder-posicionamiento | diseno-web-pymes-jaen-granada | cambiar de web sin perder posicionamiento
