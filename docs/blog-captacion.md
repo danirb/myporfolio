@@ -38,7 +38,6 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [web] Google Business Profile para negocios de Granada: guía paso a paso
 - [web] WordPress, Wix o web a medida: qué le conviene a un pequeño negocio
 - [web] Checklist: 10 cosas que revisar en la web de tu negocio antes de pagar a otra agencia
-- [reservas] Reservas directas vs. Booking: cómo reducir comisiones en un hotel o casa rural
 - [reservas] Sistema de citas online para clínicas y centros de fisioterapia
 - [reservas] Cobrar señal al reservar: cuándo compensa y cómo hacerlo sin perder clientes
 - [ia] Recepcionista con IA para negocios pequeños: qué hace y cuándo no merece la pena
@@ -60,6 +59,8 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [reservas] Pago por adelantado en reservas para particulares: Bizum, tarjeta o transferencia
 - [web] Pasar la web de HTTP a HTTPS y quitar el aviso de "no seguro": qué tiene que hacer tu proveedor
 - [web] Cómo leer el informe de Rendimiento de Search Console si no eres técnico: qué búsquedas te traen clientes
+- [web] Página de "reservar" para hoteles y casas rurales: qué debe mostrar para que el huésped no vuelva a Booking
+- [reservas] Channel manager para alojamientos pequeños: qué es y cuándo lo necesitas para no tener reservas duplicadas
 
 ## Publicados
 
@@ -73,3 +74,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-23 | chatbot-para-web-de-negocio | inteligencia-artificial-para-empresas | chatbot para web de negocio
 - 2026-12-25 | automatizar-recordatorios-facturas-impagadas | automatizacion-de-procesos | automatizar recordatorios de facturas impagadas
 - 2026-12-28 | cambiar-web-sin-perder-posicionamiento | diseno-web-pymes-jaen-granada | cambiar de web sin perder posicionamiento
+- 2026-12-30 | reservas-directas-vs-booking-reducir-comisiones | sistema-reservas-online | reservas directas vs booking
