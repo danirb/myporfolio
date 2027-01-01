@@ -54,13 +54,14 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - [reservas] Lista de espera automática: cómo rellenar los huecos cuando un cliente cancela
 - [auto] Avisos automáticos a clientes cuando su pedido o reparación está listo (talleres, tiendas, servicios técnicos)
 - [web] Página de preguntas frecuentes que vende: cómo escribirla a partir de lo que te preguntan los clientes (SEO + conversión)
-- [ia] Responder reseñas de Google con ayuda de IA sin sonar a robot
 - [auto] Conciliar cobros del banco con tus facturas de forma automática (sin marcar pagos a ciegas)
 - [reservas] Pago por adelantado en reservas para particulares: Bizum, tarjeta o transferencia
 - [web] Pasar la web de HTTP a HTTPS y quitar el aviso de "no seguro": qué tiene que hacer tu proveedor
 - [web] Cómo leer el informe de Rendimiento de Search Console si no eres técnico: qué búsquedas te traen clientes
 - [web] Página de "reservar" para hoteles y casas rurales: qué debe mostrar para que el huésped no vuelva a Booking
 - [reservas] Channel manager para alojamientos pequeños: qué es y cuándo lo necesitas para no tener reservas duplicadas
+- [web] Cómo conseguir más reseñas en Google sin incumplir sus normas (QR, WhatsApp tras el servicio, qué no hacer)
+- [auto] Aviso automático de reseñas nuevas en Google con borrador de respuesta por IA para revisar (n8n)
 
 ## Publicados
 
@@ -75,3 +76,4 @@ Cada artículo lleva su propia portada generada; nunca `placeholder.webp`.
 - 2026-12-25 | automatizar-recordatorios-facturas-impagadas | automatizacion-de-procesos | automatizar recordatorios de facturas impagadas
 - 2026-12-28 | cambiar-web-sin-perder-posicionamiento | diseno-web-pymes-jaen-granada | cambiar de web sin perder posicionamiento
 - 2026-12-30 | reservas-directas-vs-booking-reducir-comisiones | sistema-reservas-online | reservas directas vs booking
+- 2027-01-01 | responder-resenas-google-con-ia | inteligencia-artificial-para-empresas | responder reseñas de google con ia
